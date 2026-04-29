@@ -1,183 +1,168 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Smart Traffic Management System</title>
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
 
     <style>
         body {
-            background: #f5f7fa;
+            background: linear-gradient(135deg, #eef2ff, #f8fafc);
+            font-family: Arial, sans-serif;
+            min-height: 100vh;
         }
 
-        .card-box {
-            border-radius: 15px;
-            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
-            background: white;
+        .main-title {
+            font-weight: 700;
+            color: #1e293b;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.85);
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255,255,255,0.4);
             padding: 25px;
         }
 
-        .dashboard-card {
-            text-align: center;
-            padding: 20px;
-            border-radius: 15px;
-            background: white;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+        .stat-card {
+            border-radius: 18px;
+            padding: 24px;
+            color: white;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.08);
         }
 
-        .table-danger {
-            background-color: #ffe5e5 !important;
+        .bg-one { background: linear-gradient(135deg, #2563eb, #1d4ed8); }
+        .bg-two { background: linear-gradient(135deg, #16a34a, #15803d); }
+        .bg-three { background: linear-gradient(135deg, #dc2626, #b91c1c); }
+
+        .stat-card h2 {
+            margin: 0;
+            font-weight: 700;
         }
 
-        .badge-high {
-            background: #dc3545;
+        .table thead {
+            background: #0f172a;
+            color: white;
         }
 
-        .badge-medium {
-            background: #ffc107;
-            color: black;
+        .risk-high {
+            background: #fee2e2 !important;
         }
 
-        .badge-safe {
-            background: #198754;
+        .badge-high { background: #dc2626; }
+        .badge-medium { background: #f59e0b; color: black; }
+        .badge-safe { background: #16a34a; }
+
+        .btn-custom {
+            border-radius: 10px;
+            padding: 10px 18px;
+            font-weight: 600;
         }
     </style>
 </head>
-
 <body>
 
-<div class="container mt-5">
+<div class="container py-5">
 
-    <h1 class="text-center mb-4">
-        🚦 Smart Traffic Management System
-    </h1>
+    <div class="text-center mb-5">
+        <h1 class="main-title">🚦 Smart Traffic Management System</h1>
+        <p class="text-muted">Monitor violations, calculate fines, and manage records efficiently</p>
+    </div>
 
-    <!-- Dashboard -->
-    <div class="row mb-4">
-
+    <div class="row g-4 mb-4">
         <div class="col-md-4">
-            <div class="dashboard-card">
-                <h5>Total Violations</h5>
+            <div class="stat-card bg-one">
+                <p>Total Violations</p>
                 <h2 th:text="${totalViolations}"></h2>
             </div>
         </div>
 
         <div class="col-md-4">
-            <div class="dashboard-card">
-                <h5>Total Fine Collected</h5>
+            <div class="stat-card bg-two">
+                <p>Total Fine Collected</p>
                 <h2>₹ <span th:text="${totalFine}"></span></h2>
             </div>
         </div>
 
         <div class="col-md-4">
-            <div class="dashboard-card">
-                <h5>Highest Speed</h5>
+            <div class="stat-card bg-three">
+                <p>Highest Speed</p>
                 <h2 th:text="${maxSpeed}"></h2>
             </div>
         </div>
-
     </div>
 
-    <!-- Form -->
-    <div class="card-box mb-4">
-
-        <h4>Add Vehicle Record</h4>
+    <div class="glass-card mb-4">
+        <h4 class="mb-4"><i class="fa-solid fa-car"></i> Add Vehicle Record</h4>
 
         <form action="/add" method="post" class="row g-3">
-
             <div class="col-md-4">
-                <input type="text"
-                       name="vehicleId"
-                       class="form-control"
-                       placeholder="Vehicle ID"
-                       required>
+                <input type="text" name="vehicleId" class="form-control" placeholder="Vehicle ID" required>
             </div>
 
             <div class="col-md-4">
-                <input type="number"
-                       name="speed"
-                       class="form-control"
-                       placeholder="Speed"
-                       required>
+                <input type="number" name="speed" class="form-control" placeholder="Speed" required>
             </div>
 
             <div class="col-md-4">
-                <input type="text"
-                       name="zone"
-                       class="form-control"
-                       placeholder="Zone"
-                       required>
+                <input type="text" name="zone" class="form-control" placeholder="Zone" required>
             </div>
 
             <div class="col-md-12">
-                <button class="btn btn-primary">
-                    Save Record
+                <button class="btn btn-primary btn-custom">
+                    <i class="fa-solid fa-floppy-disk"></i> Save Record
                 </button>
             </div>
-
         </form>
     </div>
 
-    <!-- Table -->
-    <div class="card-box">
+    <div class="glass-card">
+        <h4 class="mb-4"><i class="fa-solid fa-table"></i> Violation Records</h4>
 
-        <h4>Violation Records</h4>
+        <div class="table-responsive">
+            <table class="table table-bordered text-center align-middle">
+                <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Vehicle ID</th>
+                    <th>Speed</th>
+                    <th>Zone</th>
+                    <th>Fine</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+                </thead>
 
-        <table class="table table-bordered text-center align-middle">
+                <tbody>
+                <tr th:each="v : ${violations}"
+                    th:classappend="${v.speed > 120} ? 'risk-high'">
 
-            <thead class="table-dark">
-            <tr>
-                <th>ID</th>
-                <th>Vehicle ID</th>
-                <th>Speed</th>
-                <th>Zone</th>
-                <th>Fine</th>
-                <th>Status</th>
-                <th>Action</th>
-            </tr>
-            </thead>
+                    <td th:text="${v.id}"></td>
+                    <td th:text="${v.vehicleId}"></td>
+                    <td th:text="${v.speed}"></td>
+                    <td th:text="${v.zone}"></td>
+                    <td>₹ <span th:text="${v.fine}"></span></td>
 
-            <tbody>
+                    <td>
+                        <span th:if="${v.speed > 120}" class="badge badge-high">High Risk</span>
+                        <span th:if="${v.speed > 100 and v.speed <= 120}" class="badge badge-medium">Medium Risk</span>
+                        <span th:if="${v.speed <= 100}" class="badge badge-safe">Safe</span>
+                    </td>
 
-            <tr th:each="v : ${violations}"
-                th:classappend="${v.speed > 120} ? 'table-danger'">
-
-                <td th:text="${v.id}"></td>
-                <td th:text="${v.vehicleId}"></td>
-                <td th:text="${v.speed}"></td>
-                <td th:text="${v.zone}"></td>
-                <td>₹ <span th:text="${v.fine}"></span></td>
-
-                <td>
-                    <span th:if="${v.speed > 120}"
-                          class="badge badge-high">
-                        High Risk
-                    </span>
-
-                    <span th:if="${v.speed > 100 and v.speed <= 120}"
-                          class="badge badge-medium">
-                        Medium Risk
-                    </span>
-
-                    <span th:if="${v.speed <= 100}"
-                          class="badge badge-safe">
-                        Safe
-                    </span>
-                </td>
-
-                <td>
-                    <a th:href="@{/delete/{id}(id=${v.id})}"
-                       class="btn btn-danger btn-sm">
-                        Delete
-                    </a>
-                </td>
-
-            </tr>
-
-            </tbody>
-
-        </table>
-
+                    <td>
+                        <a th:href="@{/delete/{id}(id=${v.id})}" class="btn btn-danger btn-sm btn-custom">
+                            <i class="fa-solid fa-trash"></i> Delete
+                        </a>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
     </div>
 
 </div>
